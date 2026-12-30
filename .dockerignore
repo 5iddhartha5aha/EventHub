@@ -1,0 +1,18 @@
+# Only what the Dockerfile copies is sent to the build.
+*
+!client
+!server
+
+# Local installs, build output and secrets never go into the image.
+**/node_modules
+**/dist
+**/coverage
+**/.env
+**/.env.*
+**/*.log
+server/tests
+server/scripts
+ssh
+client/src/test
+client/**/*.test.js
+client/**/*.test.jsx

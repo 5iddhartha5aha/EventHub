@@ -1,0 +1,57 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html { color-scheme: light; }
+html.dark { color-scheme: dark; }
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100;
+  font-family: var(--font-sans);
+}
+
+/* Soft colour glow behind the page. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(40rem 30rem at 10% -10%, rgb(139 92 246 / 0.18), transparent 60%),
+    radial-gradient(36rem 28rem at 100% 0%, rgb(249 115 22 / 0.14), transparent 60%);
+  pointer-events: none;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition
+    focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-violet-500/30 disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@layer components {
+.input {
+  @apply w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition
+    placeholder:text-slate-400 focus:border-violet-500 focus:ring-4 focus:ring-violet-500/15
+    dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:placeholder:text-slate-500;
+}
+.input[aria-invalid="true"] { @apply border-rose-500 focus:border-rose-500 focus:ring-rose-500/15; }
+
+.btn-primary {
+  @apply btn bg-gradient-to-r from-violet-600 to-fuchsia-600 text-white shadow-lg shadow-violet-600/25
+    hover:from-violet-500 hover:to-fuchsia-500 active:scale-[0.98] disabled:shadow-none;
+}
+.btn-secondary {
+  @apply btn border border-slate-200 bg-white text-slate-700 hover:bg-slate-50
+    dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800;
+}
+.btn-danger { @apply btn bg-rose-600 text-white hover:bg-rose-500; }
+.card {
+  @apply rounded-2xl border border-slate-200/80 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900;
+}
+}
+
+@keyframes pop-in { from { opacity: 0; transform: translateY(8px) scale(0.98); } to { opacity: 1; transform: none; } }
+.animate-pop-in { animation: pop-in 0.18s ease-out; }
+@media (prefers-reduced-motion: reduce) { .animate-pop-in { animation: none; } }

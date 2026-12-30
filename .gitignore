@@ -1,0 +1,12 @@
+node_modules/
+.env
+coverage/
+dist/
+.DS_Store
+*.log
+ssh
+server/tests/
+server/scripts/
+client/src/test/
+*.test.js
+*.test.jsx
