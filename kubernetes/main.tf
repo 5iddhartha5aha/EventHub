@@ -47,6 +47,14 @@ resource "azurerm_kubernetes_cluster" "terraform-k8s" {
 }
 
 terraform {
+  # Pinned so a new major release cannot break the pipeline.
+  required_providers {
+    azurerm = {
+      source  = "hashicorp/azurerm"
+      version = "~> 4.0"
+    }
+  }
+
   backend "azurerm" {
     # storage_account_name="<<storage_account_name>>" #OVERRIDE in TERRAFORM init
     # access_key="<<storage_account_key>>" #OVERRIDE in TERRAFORM init
