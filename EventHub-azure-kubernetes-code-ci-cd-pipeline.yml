@@ -58,3 +58,4 @@ stages:
         namespace: 'default'
         manifests: '$(System.ArtifactsDirectory)/deployment.yaml'
         containers: 'sidsaha897/eventhub:$(tag)'
+
