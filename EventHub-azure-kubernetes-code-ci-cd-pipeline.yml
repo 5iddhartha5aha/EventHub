@@ -38,6 +38,8 @@ stages:
 
 - stage: Deploy
   displayName: Deploy image
+  dependsOn: Build
+  condition: succeeded()
   jobs:
   - job: Deploy
     displayName: Deploy

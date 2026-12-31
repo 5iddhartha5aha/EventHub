@@ -9,7 +9,7 @@ variable location {
 }
 
 variable node_count {
-  default = 2
+  default = 1
 }
 
 
