@@ -28,9 +28,16 @@ steps:
     backendAzureRmContainerName: 'storageacctsidcontainer'
     backendAzureRmKey: 'kubernetes-dev2.tfstate'
     allowTelemetryCollection: true
+# - task: TerraformCLI@2
+#   inputs:
+#     command: 'apply'
+#     workingDirectory: '$(System.DefaultWorkingDirectory)/kubernetes'
+#     environmentServiceName: 'azure-mi-connection'
+#     commandOptions: '-auto-approve -var ssh_public_key=$(publickey.secureFilePath)'
+
 - task: TerraformCLI@2
   inputs:
-    command: 'apply'
+    command: 'destroy'
     workingDirectory: '$(System.DefaultWorkingDirectory)/kubernetes'
     environmentServiceName: 'azure-mi-connection'
     commandOptions: '-auto-approve -var ssh_public_key=$(publickey.secureFilePath)'
