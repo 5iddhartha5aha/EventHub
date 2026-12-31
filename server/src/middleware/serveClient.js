@@ -27,6 +27,8 @@ export function clientSecurityHeaders(dist) {
         'script-src': ["'self'", `${GOOGLE}client`, ...inlineScriptHashes(html)],
         'frame-src': [GOOGLE],
         'connect-src': ["'self'", GOOGLE],
+        // A load balancer may serve plain http, where upgrading would break the page.
+        'upgrade-insecure-requests': null,
         // style-src already allows https: and inline styles (Google Fonts and the button).
       },
     },

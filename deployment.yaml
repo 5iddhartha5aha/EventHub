@@ -1,0 +1,92 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: eventhub
+  labels:
+    app: eventhub
+spec:
+  # Keep this at 1: live updates are held in the app's memory and do not reach other copies.
+  replicas: 1
+  selector:
+    matchLabels:
+      app: eventhub
+  template:
+    metadata:
+      labels:
+        app: eventhub
+    spec:
+      # Uncomment if the Docker Hub repository is private.
+      # imagePullSecrets:
+      #   - name: dockerhub-pull
+      containers:
+        - name: eventhub
+          # The pipeline replaces the tag with the one it has just built.
+          image: sidsaha897/eventhub:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5000
+          env:
+            - name: PORT
+              value: "5000"
+            - name: JWT_EXPIRES_IN
+              value: "7d"
+            - name: MONGODB_URI
+              valueFrom:
+                secretKeyRef:
+                  name: eventhub-secrets
+                  key: MONGODB_URI
+            - name: JWT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: eventhub-secrets
+                  key: JWT_SECRET
+            # Optional: without it, Google sign-in is off.
+            - name: GOOGLE_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: eventhub-secrets
+                  key: GOOGLE_CLIENT_ID
+                  optional: true
+            # Optional: without it, rate limit counts are kept in memory.
+            - name: REDIS_URL
+              valueFrom:
+                secretKeyRef:
+                  name: eventhub-secrets
+                  key: REDIS_URL
+                  optional: true
+          readinessProbe:
+            httpGet:
+              path: /api/health
+              port: 5000
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/health
+              port: 5000
+            initialDelaySeconds: 30
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: eventhub
+  labels:
+    app: eventhub
+spec:
+  type: LoadBalancer
+  # Keeps the visitor's real IP, so rate limits apply per visitor and not per node.
+  externalTrafficPolicy: Local
+  selector:
+    app: eventhub
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 5000
