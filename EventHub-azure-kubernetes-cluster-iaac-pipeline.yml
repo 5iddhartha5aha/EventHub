@@ -28,16 +28,16 @@ steps:
     backendAzureRmContainerName: 'storageacctsidcontainer'
     backendAzureRmKey: 'kubernetes-dev2.tfstate'
     allowTelemetryCollection: true
-# - task: TerraformCLI@2
-#   inputs:
-#     command: 'apply'
-#     workingDirectory: '$(System.DefaultWorkingDirectory)/kubernetes'
-#     environmentServiceName: 'azure-mi-connection'
-#     commandOptions: '-auto-approve -var ssh_public_key=$(publickey.secureFilePath)'
-
 - task: TerraformCLI@2
   inputs:
-    command: 'destroy'
+    command: 'apply'
     workingDirectory: '$(System.DefaultWorkingDirectory)/kubernetes'
     environmentServiceName: 'azure-mi-connection'
     commandOptions: '-auto-approve -var ssh_public_key=$(publickey.secureFilePath)'
+# uncomment the following lines to destroy the resources created by Terraform
+# - task: TerraformCLI@2
+#   inputs:
+#     command: 'destroy'
+#     workingDirectory: '$(System.DefaultWorkingDirectory)/kubernetes'
+#     environmentServiceName: 'azure-mi-connection'
+#     commandOptions: '-auto-approve -var ssh_public_key=$(publickey.secureFilePath)'
